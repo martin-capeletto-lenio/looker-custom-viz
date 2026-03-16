@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Looker Studio Community Viz – Dev Preview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; }
+    body { font-family: sans-serif; background: #f4f6fa; display: flex; flex-direction: column; }
+
+    .toolbar {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+      padding: 8px 16px; flex-shrink: 0;
+      background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; color: #333;
+    }
+    .toolbar strong { margin-right: 4px; }
+    .toolbar label  { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .toolbar select { padding: 3px 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; cursor: pointer; }
+
+    #dscc { flex: 1; background: #fff; position: relative; overflow: hidden; }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <strong>Dev preview</strong>
+    <label>
+      Chart type
+      <select id="ctrl-type">
+        <option value="bar">Bar</option>
+        <option value="bar_horizontal">Horizontal Bar</option>
+        <option value="line">Line</option>
+        <option value="area">Area</option>
+      </select>
+    </label>
+    <label>
+      <input type="checkbox" id="ctrl-labels" />
+      Data labels
+    </label>
+  </div>
+
+  <!-- The viz mounts here (mirrors the empty iframe body in production) -->
+  <div id="dscc"></div>
+
+  <script>
+    const _host = document.getElementById('dscc');
+    let   _subscriber = null;
+
+    const fakeData = [
+      { dimension: ['Alpha'],   measure: [420] },
+      { dimension: ['Beta'],    measure: [310] },
+      { dimension: ['Gamma'],   measure: [530] },
+      { dimension: ['Delta'],   measure: [190] },
+      { dimension: ['Epsilon'], measure: [275] },
+    ];
+
+    function buildMessage() {
+      return {
+        tables: { DEFAULT: fakeData },
+        fields: {
+          dimension: [{ id: 'qt_dim',  name: 'Category', concept: 'DIMENSION', type: 'TEXT'   }],
+          measure:   [{ id: 'qt_meas', name: 'Value',    concept: 'METRIC',    type: 'NUMBER' }],
+        },
+        style: {
+          chartType:  { value: document.getElementById('ctrl-type').value,    defaultValue: 'bar'   },
+          showLabels: { value: document.getElementById('ctrl-labels').checked, defaultValue: false   },
+          color1: { value: { color: '#4e79a7' }, defaultValue: { color: '#4e79a7' } },
+          color2: { value: { color: '#f28e2b' }, defaultValue: { color: '#f28e2b' } },
+          color3: { value: { color: '#e15759' }, defaultValue: { color: '#e15759' } },
+          color4: { value: { color: '#76b7b2' }, defaultValue: { color: '#76b7b2' } },
+          color5: { value: { color: '#59a14f' }, defaultValue: { color: '#59a14f' } },
+        },
+        theme: {},
+        interactions: {},
+      };
+    }
+
+    function rerender() { if (_subscriber) _subscriber(buildMessage()); }
+
+    document.getElementById('ctrl-type').addEventListener('change', rerender);
+    document.getElementById('ctrl-labels').addEventListener('change', rerender);
+
+    // Stub the dscc global that Looker Studio normally injects into the iframe
+    window.dscc = {
+      subscribeToData(fn, _opts) {
+        _subscriber = fn;
+        setTimeout(() => fn(buildMessage()), 50);
+      },
+      objectTransform: 'OBJECT',
+      getWidth()  { return _host.clientWidth;  },
+      getHeight() { return _host.clientHeight; },
+      getTheme()  { return {}; },
+    };
+  </script>
+
+  <script src="/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "data": [
+    {
+      "id": "concepts",
+      "label": "Data",
+      "elements": [
+        {
+          "id": "dimension",
+          "label": "Dimension",
+          "type": "DIMENSION",
+          "options": { "min": 1, "max": 1 }
+        },
+        {
+          "id": "measure",
+          "label": "Measure",
+          "type": "METRIC",
+          "options": { "min": 1, "max": 1 }
+        }
+      ]
+    }
+  ],
+  "style": [
+    {
+      "id": "vizOptions",
+      "label": "Visualization",
+      "elements": [
+        {
+          "id": "chartType",
+          "label": "Chart Type",
+          "type": "SELECT_SINGLE",
+          "defaultValue": "bar",
+          "options": [
+            { "label": "Bar",             "value": "bar" },
+            { "label": "Horizontal Bar",  "value": "bar_horizontal" },
+            { "label": "Line",            "value": "line" },
+            { "label": "Area",            "value": "area" }
+          ]
+        },
+        {
+          "id": "showLabels",
+          "label": "Show Data Labels",
+          "type": "CHECKBOX",
+          "defaultValue": "false"
+        }
+      ]
+    },
+    {
+      "id": "colors",
+      "label": "Colors",
+      "elements": [
+        { "id": "color1", "label": "Color 1", "type": "FONT_COLOR", "defaultValue": { "color": "#4e79a7" } },
+        { "id": "color2", "label": "Color 2", "type": "FONT_COLOR", "defaultValue": { "color": "#f28e2b" } },
+        { "id": "color3", "label": "Color 3", "type": "FONT_COLOR", "defaultValue": { "color": "#e15759" } },
+        { "id": "color4", "label": "Color 4", "type": "FONT_COLOR", "defaultValue": { "color": "#76b7b2" } },
+        { "id": "color5", "label": "Color 5", "type": "FONT_COLOR", "defaultValue": { "color": "#59a14f" } }
+      ]
+    }
+  ]
+}
