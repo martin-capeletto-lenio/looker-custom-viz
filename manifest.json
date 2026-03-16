@@ -1,0 +1,16 @@
+{
+  "name": "React + D3 Viz",
+  "organization": "martin-capeletto-lenio",
+  "description": "Custom bar, line, and area charts built with React and D3.",
+  "logoUrl": "https://martin-capeletto-lenio.github.io/looker-custom-viz/logo.png",
+  "organizationUrl": "https://github.com/martin-capeletto-lenio",
+  "supportUrl": "https://github.com/martin-capeletto-lenio/looker-custom-viz/issues",
+  "privacyPolicyUrl": "https://github.com/martin-capeletto-lenio/looker-custom-viz",
+  "termsOfServiceUrl": "https://github.com/martin-capeletto-lenio/looker-custom-viz",
+  "resources": {
+    "js": "https://martin-capeletto-lenio.github.io/looker-custom-viz/index.js",
+    "config": "https://martin-capeletto-lenio.github.io/looker-custom-viz/config.json"
+  },
+  "transform": "DEFAULT",
+  "devMode": false
+}
